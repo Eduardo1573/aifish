@@ -11,6 +11,7 @@ from nn import Brain
 render = "--no-render" not in sys.argv
 dump_best_brain = "--dump-best" in sys.argv
 import_file = "--import" in sys.argv
+output_data = "--output-data" in sys.argv
 best_fish = {'brain': None, 'score': 0}
 if import_file:
     preset_file = input("Enter preset file name: ")
@@ -31,7 +32,8 @@ def next_generation(old_fish):
         best_fish['score'] = sorted_fish[0].score
     print(f"Best score: {sorted_fish[0].score}")
     survivors = sorted_fish[:INHERITORS]
-    print(survivors[0].brain.dump())
+    if output_data:
+        print(survivors[0].brain.dump())
 
     new_fish = []
     while len(new_fish) < POPULATION_SIZE:
@@ -64,7 +66,7 @@ try:
                     alive += 1
 
             if alive == 0:
-                print(f"Generation {generation} ended.")
+                print(f"\nGeneration {generation} ended.")
                 fish_population = next_generation(fish_population)
                 ball = Ball()
                 generation += 1
